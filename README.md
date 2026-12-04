@@ -3,11 +3,9 @@
 An endless, fully offline chiptune radio for Android. Every song (melody, chords, bass, drums, title and
 credits) is composed and synthesised on the phone while it plays. The app has **no INTERNET permission**.
 
-Inspired by the "24/7 music radio" web toy at keygen.zip, which has been flagged by browser security
-warnings because of its name. This is an **independent, clean-room re-implementation in Kotlin**: it does not
-contain, bundle or translate any of that site's code, data tables, fonts or images (the site's code is marked
-"All rights reserved. Not licensed for reuse"). Only the general idea is shared: procedurally composed
-tracker-style music with a retro "intro" look.
+Inspired by the idea of a "24/7 procedural music radio" web toy. This is an **independent, original
+implementation in Kotlin**: it does not contain, bundle or translate anyone else's code, data tables, fonts or
+images. Only the general idea is shared: procedurally composed tracker-style music with a retro "intro" look.
 
 - Package: `pl.vashats.retrotracker`
 - minSdk 24 (Android 7.0), target/compile SDK 36
@@ -56,13 +54,13 @@ Everything lives in `app/src/main/java/pl/vashats/retrotracker/music` (pure Kotl
    band-limited pulse/saw; noise drums; one-pole filters; a dotted-eighth ping-pong delay; and a soft
    clipper. The output is 44.1 kHz stereo float, streamed to `AudioTrack` by `audio/Radio`.
 
-**Compared to the original site:** the site composes FastTracker-style `.xm` modules in a web worker and
-plays them through an AudioWorklet. Its generator uses statistically derived tables (tempo, mode and
-chord-transition weights) and many more stylistic rules, plus extras like a chat, shared song pages
-and .xm downloads. Retro Tracker keeps the same spirit: tracker channels, 16th-note rows, tick
-arpeggios, pulse/PWM chip sounds, a lead with echo, pads, drums, a 24/7 station plus generate-on-demand,
-shareable serials and demo-style visuals. Its composition rules and synth are original, so the songs
-sound similar in genre but are not the same songs, and the app does not export `.xm`.
+Retro Tracker follows the tracker spirit: channels, 16th-note rows, tick arpeggios, pulse/PWM chip
+sounds, a lead with echo, pads, drums, a 24/7 station plus generate-on-demand, shareable serials and
+demo-style visuals. The composition rules and the synth are original. The app does not export `.xm`.
+
+## Privacy
+
+The app has no INTERNET permission and collects no data. See the [privacy policy](https://vashats.github.io/retro-tracker/).
 
 ## Build
 
@@ -89,4 +87,4 @@ The unit tests check that:
 - Font **VT323** by Peter Hull (The VT323 Project Authors), SIL Open Font License 1.1, bundled as
   `app/src/main/res/font/vt323.ttf`. License text: `third_party/VT323-OFL.txt`.
 - AndroidX Core and Activity: Apache License 2.0.
-- No code, data, fonts or images from keygen.zip are included.
+- No third-party music, samples, code or images are included; every sound is synthesised at run time.
