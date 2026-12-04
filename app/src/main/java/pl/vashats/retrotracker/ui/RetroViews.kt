@@ -86,7 +86,8 @@ class ScopeView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
             text.color = palette.dim
             canvas.drawText(labels[c], x + bw / 2, h - dp(3f), text)
         }
-        if (animating && isShown) postInvalidateOnAnimation()
+        // ~30 fps is plenty for the retro look and kind to the battery; idle when nothing plays
+        if (animating && isShown) postInvalidateDelayed(if (Radio.playing) 33L else 250L)
     }
 }
 
@@ -134,7 +135,7 @@ class LogoView @JvmOverloads constructor(context: Context, attrs: AttributeSet? 
             canvas.drawText(s, x + cw / 2, y, paint)
             x += cw
         }
-        if (animating && isShown) postInvalidateOnAnimation()
+        if (animating && isShown) postInvalidateDelayed(33L)
     }
 }
 
@@ -180,6 +181,6 @@ class ScrollerView @JvmOverloads constructor(context: Context, attrs: AttributeS
             canvas.drawText(text[idx].toString(), x, y, paint)
             i++
         }
-        if (animating && isShown) postInvalidateOnAnimation()
+        if (animating && isShown) postInvalidateDelayed(33L)
     }
 }

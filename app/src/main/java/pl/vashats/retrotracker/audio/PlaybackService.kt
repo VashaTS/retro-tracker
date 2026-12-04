@@ -177,6 +177,11 @@ class PlaybackService : Service(), Radio.Listener {
 
     override fun onTrackChanged(track: Radio.Track?) = updateNotification()
 
+    /** The engine stopped on its own (e.g. no audio output): drop the foreground notification. */
+    override fun onPlayingChanged(playing: Boolean) {
+        if (!playing) stopPlayback()
+    }
+
     override fun onDestroy() {
         Radio.removeListener(this)
         if (Radio.playing) Radio.stop()

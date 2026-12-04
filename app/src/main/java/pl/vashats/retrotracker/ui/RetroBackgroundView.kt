@@ -103,7 +103,7 @@ class RetroBackgroundView @JvmOverloads constructor(context: Context, attrs: Att
             bmp.setPixels(pixels, 0, lowW, 0, 0, lowW, lowH)
         }
         canvas.drawBitmap(bmp, null, dst, paint)
-        if (animating && isShown) postInvalidateOnAnimation()
+        if (animating && isShown) postInvalidateDelayed(33L)
     }
 
     private fun s(i: Int) = sinTab[i and 1023]
@@ -117,7 +117,7 @@ class RetroBackgroundView @JvmOverloads constructor(context: Context, attrs: Att
                 for (y in 0 until h) for (x in 0 until w) {
                     val v = s(x * 9 + t * 3) + s(y * 7 - t * 4) + s((x + y) * 5 + t * 2) + s((sqrt(((x - w / 2) * (x - w / 2) + (y - h / 2) * (y - h / 2)).toFloat()) * 14).toInt() - t * 5)
                     val i = ((v + 4) * 24).toInt() + boost / 3
-                    pixels[y * w + x] = lut[(i % 256 + 256) % 256 / 2 + 20]
+                    pixels[y * w + x] = lut[((i % 256 + 256) % 256) * 2 / 3 + 30]
                 }
             }
             Backdrop.TUNNEL -> {

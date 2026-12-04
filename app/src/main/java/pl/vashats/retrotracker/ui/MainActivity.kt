@@ -37,6 +37,7 @@ import pl.vashats.retrotracker.R
 import pl.vashats.retrotracker.audio.PlaybackService
 import pl.vashats.retrotracker.audio.Radio
 import pl.vashats.retrotracker.music.Serial
+import pl.vashats.retrotracker.music.Station
 import pl.vashats.retrotracker.music.WavWriter
 import java.io.File
 import kotlin.concurrent.thread
@@ -360,9 +361,18 @@ class MainActivity : ComponentActivity(), Radio.Listener {
 
     private fun fmt(s: Double): String { val t = s.toInt().coerceAtLeast(0); return "%d:%02d".format(t / 60, t % 60) }
 
+    private var lastLiveCheck = 0L
+
     private fun updateProgress() {
-        val song = Radio.current?.song ?: return
-        val pos = Radio.positionSeconds.coerceAtMost(song.durationSeconds)
+        val track = Radio.current ?: return
+        // while the live station is cued but stopped, keep following the station clock
+        if (!Radio.playing && track.mode == Radio.Mode.LIVE && android.os.SystemClock.uptimeMillis() - lastLiveCheck > 1000) {
+            lastLiveCheck = android.os.SystemClock.uptimeMillis()
+            if (Station.at(System.currentTimeMillis()).seed != track.song.seed) { Radio.goLive(); return }
+        }
+        val song = track.song
+        val pos = (if (!Radio.playing && track.mode == Radio.Mode.LIVE) Station.at(System.currentTimeMillis()).offsetSeconds
+        else Radio.positionSeconds).coerceAtMost(song.durationSeconds)
         val total = song.durationSeconds
         val cells = 20
         val filled = ((pos / total) * cells).toInt().coerceIn(0, cells)

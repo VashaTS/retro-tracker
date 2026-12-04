@@ -10,14 +10,14 @@
     <string name="play">Play</string>
     <string name="play_button">► PLAY</string>
     <string name="stop_button">■ STOP</string>
-    <string name="prev_button">◄◄ BACK</string>
-    <string name="next_button">GENERATE ►►</string>
+    <string name="prev_button">◄ BACK</string>
+    <string name="next_button">GENERATE ►</string>
     <string name="live_button">● LIVE</string>
     <string name="copy_button">COPY SERIAL</string>
     <string name="enter_button">ENTER SERIAL</string>
     <string name="share_wav">SAVE .WAV</string>
     <string name="rendering">RENDER %1$d%%</string>
-    <string name="colors_button">COLORS: %1$s</string>
+    <string name="colors_button">■ %1$s</string>
     <string name="backdrop_button">FX: %1$s</string>
     <string name="volume">vol %1$d%%</string>
     <string name="status_tuning">tuning in…</string>

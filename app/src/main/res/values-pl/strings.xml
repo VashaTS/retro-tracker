@@ -8,14 +8,14 @@
     <string name="play">Graj</string>
     <string name="play_button">► GRAJ</string>
     <string name="stop_button">■ STOP</string>
-    <string name="prev_button">◄◄ WSTECZ</string>
-    <string name="next_button">GENERUJ ►►</string>
+    <string name="prev_button">◄ WSTECZ</string>
+    <string name="next_button">GENERUJ ►</string>
     <string name="live_button">● NA ŻYWO</string>
     <string name="copy_button">KOPIUJ SERIAL</string>
     <string name="enter_button">WPISZ SERIAL</string>
     <string name="share_wav">ZAPISZ .WAV</string>
     <string name="rendering">RENDER %1$d%%</string>
-    <string name="colors_button">KOLORY: %1$s</string>
+    <string name="colors_button">■ %1$s</string>
     <string name="backdrop_button">EFEKT: %1$s</string>
     <string name="volume">głośność %1$d%%</string>
     <string name="status_tuning">strojenie…</string>

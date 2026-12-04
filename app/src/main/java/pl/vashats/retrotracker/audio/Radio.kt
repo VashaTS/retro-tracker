@@ -84,16 +84,18 @@ object Radio {
 
     fun stop() {
         val t: Thread?
+        val was: Boolean
         synchronized(lock) {
+            was = playing
             running = false
             playing = false
             t = thread
             thread = null
         }
-        t?.join(500)
+        if (t != null && t !== Thread.currentThread()) t.join(500)
         level = 0f
         levels.fill(0f)
-        post { listeners.forEach { it.onPlayingChanged(false) } }
+        if (was) post { listeners.forEach { it.onPlayingChanged(false) } }
     }
 
     /** A new song nobody has heard: random 60-bit seed. */
@@ -152,9 +154,9 @@ object Radio {
         if (Looper.myLooper() == Looper.getMainLooper()) r() else main.post(r)
     }
 
-    private fun loop() {
+    private fun createTrack(): AudioTrack {
         val minBuf = AudioTrack.getMinBufferSize(SAMPLE_RATE, AudioFormat.CHANNEL_OUT_STEREO, AudioFormat.ENCODING_PCM_16BIT)
-        val audio = AudioTrack.Builder()
+        return AudioTrack.Builder()
             .setAudioAttributes(
                 AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
             )
@@ -165,57 +167,81 @@ object Radio {
             .setBufferSizeInBytes(maxOf(minBuf * 2, BLOCK * 4 * 4))
             .setTransferMode(AudioTrack.MODE_STREAM)
             .build()
+    }
+
+    /** Render thread: (re)creates the AudioTrack if the audio server goes away, gives up after a few failures. */
+    private fun loop() {
+        android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_AUDIO)
+        var failures = 0
+        while (running) {
+            val audio = try { createTrack() } catch (e: Exception) { null }
+            if (audio == null) {
+                if (++failures > 8) break
+                try { Thread.sleep(400) } catch (_: InterruptedException) {}
+                continue
+            }
+            val ok = try { pump(audio) } catch (e: Exception) { false } finally {
+                try { audio.pause(); audio.flush(); audio.stop() } catch (_: Exception) {}
+                audio.release()
+            }
+            if (!ok && running) {
+                if (++failures > 8) break
+                try { Thread.sleep(400) } catch (_: InterruptedException) {}
+            }
+        }
+        if (running) {
+            // could not get an audio output: report "stopped" instead of crashing
+            synchronized(lock) { running = false; playing = false; if (thread === Thread.currentThread()) thread = null }
+            level = 0f
+            post { listeners.forEach { it.onPlayingChanged(false) } }
+        }
+    }
+
+    /** Streams blocks until stopped (true) or until the AudioTrack fails (false). */
+    private fun pump(audio: AudioTrack): Boolean {
         val fbuf = FloatArray(BLOCK * 2)
         val sbuf = ShortArray(BLOCK * 2)
-        var renderer: SongRenderer? = kept
-        var mode = keptMode
-        try {
-            android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_AUDIO)
-            audio.play()
-            while (running) {
-                synchronized(lock) {
-                    val seed = pendingSeed
-                    if (seed != null) {
-                        val song = current?.song?.takeIf { it.seed == seed } ?: SongGenerator.generate(seed)
-                        renderer = SongRenderer(song, SAMPLE_RATE).also {
-                            if (pendingOffset > 0) it.seek((pendingOffset * SAMPLE_RATE).toLong())
-                        }
-                        mode = pendingMode ?: Mode.OWN
-                        pendingSeed = null
+        audio.play()
+        while (running) {
+            synchronized(lock) {
+                val seed = pendingSeed
+                if (seed != null) {
+                    val song = current?.song?.takeIf { it.seed == seed } ?: SongGenerator.generate(seed)
+                    kept = SongRenderer(song, SAMPLE_RATE).also {
+                        if (pendingOffset > 0) it.seek((pendingOffset * SAMPLE_RATE).toLong())
                     }
+                    keptMode = pendingMode ?: Mode.OWN
+                    pendingSeed = null
                 }
-                val r = renderer
-                if (r == null || r.finished) {
-                    advance(mode, r?.song?.seed)
-                    continue
-                }
-                val n = r.render(fbuf, BLOCK)
-                if (n < BLOCK) fbuf.fill(0f, n * 2)
-                val vol = volume
-                var peak = 0f
-                var w = scopeWrite
-                for (i in 0 until BLOCK) {
-                    val l = fbuf[i * 2] * vol
-                    val rr = fbuf[i * 2 + 1] * vol
-                    sbuf[i * 2] = (l * 32767f).toInt().coerceIn(-32768, 32767).toShort()
-                    sbuf[i * 2 + 1] = (rr * 32767f).toInt().coerceIn(-32768, 32767).toShort()
-                    val m = (fbuf[i * 2] + fbuf[i * 2 + 1]) * 0.5f
-                    if ((i and 1) == 0) { scope[w] = m; w = (w + 1) and 1023 }
-                    val a = kotlin.math.abs(m)
-                    if (a > peak) peak = a
-                }
-                scopeWrite = w
-                level = peak
-                for (c in r.levels.indices) if (c < levels.size) levels[c] = r.levels[c]
-                positionSeconds = r.position.toDouble() / SAMPLE_RATE
-                audio.write(sbuf, 0, BLOCK * 2)
             }
-        } finally {
-            kept = renderer
-            keptMode = mode
-            try { audio.pause(); audio.flush(); audio.stop() } catch (_: IllegalStateException) {}
-            audio.release()
+            val r = kept
+            if (r == null || r.finished) {
+                advance(keptMode, r?.song?.seed)
+                continue
+            }
+            val n = r.render(fbuf, BLOCK)
+            if (n < BLOCK) fbuf.fill(0f, n * 2)
+            val vol = volume
+            var peak = 0f
+            var w = scopeWrite
+            for (i in 0 until BLOCK) {
+                val l = fbuf[i * 2] * vol
+                val rr = fbuf[i * 2 + 1] * vol
+                sbuf[i * 2] = (l * 32767f).toInt().coerceIn(-32768, 32767).toShort()
+                sbuf[i * 2 + 1] = (rr * 32767f).toInt().coerceIn(-32768, 32767).toShort()
+                val m = (fbuf[i * 2] + fbuf[i * 2 + 1]) * 0.5f
+                if ((i and 1) == 0) { scope[w] = m; w = (w + 1) and 1023 }
+                val a = kotlin.math.abs(m)
+                if (a > peak) peak = a
+            }
+            scopeWrite = w
+            level = peak
+            for (c in r.levels.indices) if (c < levels.size) levels[c] = r.levels[c]
+            positionSeconds = r.position.toDouble() / SAMPLE_RATE
+            val written = audio.write(sbuf, 0, BLOCK * 2)
+            if (written < 0) return false
         }
+        return true
     }
 
     /** Song ended: live mode follows the station clock, own mode makes a brand-new song. */
