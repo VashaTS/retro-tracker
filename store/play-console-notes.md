@@ -8,7 +8,7 @@ in `release/retro-tracker-key.zip` is the **upload key** (alias `retrotracker`).
 - Texts: `listing-en.md` (default language en-US) and `listing-pl.md` (pl-PL).
 - Images: `icon-512.png` (512x512, 32-bit PNG), `feature-1024x500.png`, phone screenshots in
   `screenshots/` (1080x2160, 1:2; they are real renders of the app's UI, produced by `ScreenshotTest`).
-- Privacy policy URL: https://vashats.github.io/retro-tracker/
+- Privacy policy URL: https://vashats.github.io/retro-tracker/ (GitHub Pages; if it is still 404, use the fallback https://github.com/VashaTS/retro-tracker/blob/main/PRIVACY.md, same text, HTTP 200)
 - Contact: use the developer's email in the Play Console; the website can be https://github.com/VashaTS/retro-tracker.
 
 ## App content
