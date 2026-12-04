@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Retro Tracker</string>
+    <string name="title_bar" translatable="false">■ retro_tracker.exe · 24/7 chip radio</string>
+    <string name="notification_channel">Playback</string>
+    <string name="presents">%1$s presents</string>
+    <string name="live_prefix">LIVE</string>
+    <string name="stop">Stop</string>
+    <string name="next">Next song</string>
+    <string name="play">Play</string>
+    <string name="play_button">► PLAY</string>
+    <string name="stop_button">■ STOP</string>
+    <string name="prev_button">◄◄ BACK</string>
+    <string name="next_button">GENERATE ►►</string>
+    <string name="live_button">● LIVE</string>
+    <string name="copy_button">COPY SERIAL</string>
+    <string name="enter_button">ENTER SERIAL</string>
+    <string name="share_wav">SAVE .WAV</string>
+    <string name="rendering">RENDER %1$d%%</string>
+    <string name="colors_button">COLORS: %1$s</string>
+    <string name="backdrop_button">FX: %1$s</string>
+    <string name="volume">vol %1$d%%</string>
+    <string name="status_tuning">tuning in…</string>
+    <string name="status_live">● ON AIR · live station, the same song on every phone right now</string>
+    <string name="status_live_off">○ live station · press play to tune in</string>
+    <string name="status_own">● NOW PLAYING · a song nobody has heard before</string>
+    <string name="status_stopped">○ stopped</string>
+    <string name="row_title">title</string>
+    <string name="row_by">by</string>
+    <string name="row_release">release</string>
+    <string name="row_year">era</string>
+    <string name="row_key">key</string>
+    <string name="row_tempo">tempo</string>
+    <string name="row_channels">channels</string>
+    <string name="row_style">style</string>
+    <string name="row_form">form</string>
+    <string name="row_serial">serial</string>
+    <string name="bpm">%1$d bpm</string>
+    <string name="serial">Song serial</string>
+    <string name="copied">Serial copied</string>
+    <string name="no_previous">No earlier song yet</string>
+    <string name="enter_serial_title">Enter a serial</string>
+    <string name="enter_serial_message">Every song has a serial. Type one in to hear exactly that song again.</string>
+    <string name="bad_serial">That serial is not valid</string>
+    <string name="export_failed">Could not render the file</string>
+    <string name="play_serial_label">Play in Retro Tracker</string>
+    <string name="footer">100% offline · no internet permission · every note is written on your phone as it plays</string>
+    <string name="scroller">*** RETRO TRACKER *** endless chiptune radio, written by your phone as it plays ... no internet, no samples, no ads ... press GENERATE for a song nobody has heard, or LIVE to hear the same station as everyone else ... copy the serial to keep a song forever ... greetings to all tracker musicians, past and present ... made in Poland by VashaTS ...</string>
+</resources>

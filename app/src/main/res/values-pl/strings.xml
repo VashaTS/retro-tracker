@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notification_channel">Odtwarzanie</string>
+    <string name="presents">%1$s przedstawia</string>
+    <string name="live_prefix">NA ŻYWO</string>
+    <string name="stop">Stop</string>
+    <string name="next">Następny utwór</string>
+    <string name="play">Graj</string>
+    <string name="play_button">► GRAJ</string>
+    <string name="stop_button">■ STOP</string>
+    <string name="prev_button">◄◄ WSTECZ</string>
+    <string name="next_button">GENERUJ ►►</string>
+    <string name="live_button">● NA ŻYWO</string>
+    <string name="copy_button">KOPIUJ SERIAL</string>
+    <string name="enter_button">WPISZ SERIAL</string>
+    <string name="share_wav">ZAPISZ .WAV</string>
+    <string name="rendering">RENDER %1$d%%</string>
+    <string name="colors_button">KOLORY: %1$s</string>
+    <string name="backdrop_button">EFEKT: %1$s</string>
+    <string name="volume">głośność %1$d%%</string>
+    <string name="status_tuning">strojenie…</string>
+    <string name="status_live">● NA ANTENIE · stacja na żywo, ten sam utwór na każdym telefonie</string>
+    <string name="status_live_off">○ stacja na żywo · naciśnij GRAJ</string>
+    <string name="status_own">● TERAZ GRA · utwór, którego nikt jeszcze nie słyszał</string>
+    <string name="status_stopped">○ zatrzymano</string>
+    <string name="row_title">tytuł</string>
+    <string name="row_by">autor</string>
+    <string name="row_release">wydanie</string>
+    <string name="row_year">rok</string>
+    <string name="row_key">tonacja</string>
+    <string name="row_tempo">tempo</string>
+    <string name="row_channels">kanały</string>
+    <string name="row_style">styl</string>
+    <string name="row_form">forma</string>
+    <string name="row_serial">serial</string>
+    <string name="bpm">%1$d bpm</string>
+    <string name="serial">Serial utworu</string>
+    <string name="copied">Skopiowano serial</string>
+    <string name="no_previous">Nie ma jeszcze wcześniejszego utworu</string>
+    <string name="enter_serial_title">Wpisz serial</string>
+    <string name="enter_serial_message">Każdy utwór ma swój serial. Wpisz go, aby usłyszeć dokładnie ten sam utwór.</string>
+    <string name="bad_serial">Ten serial jest nieprawidłowy</string>
+    <string name="export_failed">Nie udało się zapisać pliku</string>
+    <string name="play_serial_label">Odtwórz w Retro Tracker</string>
+    <string name="footer">100% offline · bez dostępu do internetu · każda nuta powstaje na Twoim telefonie</string>
+    <string name="scroller">*** RETRO TRACKER *** niekończące się radio chiptune, pisane przez Twój telefon na bieżąco ... bez internetu, bez sampli, bez reklam ... GENERUJ daje utwór, którego nikt nie słyszał, NA ŻYWO to ta sama stacja co u wszystkich ... skopiuj serial, by zachować utwór na zawsze ... pozdrowienia dla wszystkich muzyków trackerowych ... made in Poland by VashaTS ...</string>
+</resources>
